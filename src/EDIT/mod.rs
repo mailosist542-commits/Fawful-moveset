@@ -111,19 +111,13 @@ unsafe extern "C" fn fawful_frame(fighter: &mut L2CFighterCommon) {
             SPECIAL_COOLDOWN[entry_id] -= 1;
         }
 
-        // --- ALTE NESS-ANIMATIONEN & ORIGINAL-HITBOXEN BEI UNSEREN ATTACKEN SOFORT ABBRECHEN ---
+        // --- ORIGINAL-HITBOXEN VON NESS SAUBER UNTERDRÜCKEN (OHNE CRASH-RISIKO) ---
         let is_custom_move = status_kind == *FIGHTER_STATUS_KIND_SPECIAL_N
             || status_kind == *FIGHTER_STATUS_KIND_SPECIAL_S
             || status_kind == *FIGHTER_STATUS_KIND_SPECIAL_HI
             || status_kind == *FIGHTER_STATUS_KIND_SPECIAL_LW
-            || status_kind == *FIGHTER_STATUS_KIND_ATTACK_S4_START
-            || status_kind == *FIGHTER_STATUS_KIND_ATTACK_S4_HOLD
             || status_kind == *FIGHTER_STATUS_KIND_ATTACK_S4
-            || status_kind == *FIGHTER_STATUS_KIND_ATTACK_HI4_START
-            || status_kind == *FIGHTER_STATUS_KIND_ATTACK_HI4_HOLD
             || status_kind == *FIGHTER_STATUS_KIND_ATTACK_HI4
-            || status_kind == *FIGHTER_STATUS_KIND_ATTACK_LW4_START
-            || status_kind == *FIGHTER_STATUS_KIND_ATTACK_LW4_HOLD
             || status_kind == *FIGHTER_STATUS_KIND_ATTACK_LW4
             || status_kind == *FIGHTER_STATUS_KIND_ATTACK_S3
             || status_kind == *FIGHTER_STATUS_KIND_ATTACK_HI3
@@ -132,11 +126,6 @@ unsafe extern "C" fn fawful_frame(fighter: &mut L2CFighterCommon) {
             || status_kind == *FIGHTER_STATUS_KIND_ATTACK_AIR;
 
         if is_custom_move {
-            let clean_anim = if is_air { hash40("fall") } else { hash40("wait") };
-            if motion_kind != clean_anim {
-                MotionModule::change_motion(fighter.module_accessor, Hash40::new_raw(clean_anim), 0.0, 1.0, false, 0.0, false, false);
-            }
-            // Original-Hitboxen von Ness (Jojo, Schläger, PK-Blitz usw.) auf ID 0..2 blockieren, wenn wir sie nicht selbst nutzen
             if !STAR_ACTIVE[entry_id][0] { AttackModule::clear(fighter.module_accessor, 0, false); }
             if !STAR_ACTIVE[entry_id][1] { AttackModule::clear(fighter.module_accessor, 1, false); }
             if !STAR_ACTIVE[entry_id][2] { AttackModule::clear(fighter.module_accessor, 2, false); }
@@ -200,10 +189,10 @@ unsafe extern "C" fn fawful_frame(fighter: &mut L2CFighterCommon) {
             SIDE_B_TIMER[entry_id] = 20;
             SIDE_B_MODE[entry_id] = (SIDE_B_MODE[entry_id] + 1) % 3;
             let mode = SIDE_B_MODE[entry_id];
-macros::EFFECT(fighter, Hash40::new("sys_hit_purple"), Hash40::new("top"), 0, 18, 0, 0, 0, 0, 1.4, 0, 0, 0, 0, 0, 0, true);
-if mode == 0 {
-DamageModule::set_no_reaction_mode_status(fighter.module_accessor, DamageNoReactionMode { _address: *DAMAGE_NO_REACTION_MODE_ALWAYS as u8 }, -1.0, -1.0, -1);
-macros::EFFECT(fighter, Hash40::new("sys_flame"), Hash40::new("top"), 0, 8, 0, 0, 0, 0, 2.2, 0, 0, 0, 0, 0, 0, true);
+            macros::EFFECT(fighter, Hash40::new("sys_hit_purple"), Hash40::new("top"), 0, 18, 0, 0, 0, 0, 1.4, 0, 0, 0, 0, 0, 0, true);
+            if mode == 0 {
+                DamageModule::set_no_reaction_mode_status(fighter.module_accessor, DamageNoReactionMode { _address: *DAMAGE_NO_REACTION_MODE_ALWAYS as u8 }, -1.0, -1.0, -1);
+                macros::EFFECT(fighter, Hash40::new("sys_flame"), Hash40::new("top"), 0, 8, 0, 0, 0, 0, 2.2, 0, 0, 0, 0, 0, 0, true);
 macros::ATTACK(fighter, 3, 0, Hash40::new("top"), 15.0, 45, 98, 0, 48, 12.0, 0.0, 8.0, 0.0, None, None, None, 1.3, 1.0, *ATTACK_SETOFF_KIND_OFF, *ATTACK_LR_CHECK_POS, false, 0, 0.0, 0, false, false, false, false, true, *COLLISION_SITUATION_MASK_GA, *COLLISION_CATEGORY_MASK_ALL, *COLLISION_PART_MASK_ALL, false, Hash40::new("collision_attr_fire"), *ATTACK_SOUND_LEVEL_L, *COLLISION_SOUND_ATTR_FIRE, *ATTACK_REGION_MAGIC);
 } else if mode == 1 {
 macros::EFFECT(fighter, Hash40::new("sys_hit_purple"), Hash40::new("top"), 0, 8, 0, 0, 0, 0, 2.5, 0, 0, 0, 0, 0, 0, true);
@@ -387,7 +376,7 @@ AttackModule::clear(fighter.module_accessor, 7, false);
 AttackModule::clear(fighter.module_accessor, 8, false);
 }
 }
-// --- 5. SMASH ATTACKS (Crash-sicher!) ---
+// --- 5. SMASH ATTACKS ---
 if status_kind == *FIGHTER_STATUS_KIND_ATTACK_LW4_HOLD {
 DARK_COLOR_ACTIVE[entry_id] = true;
 ColorBlendModule::set_main_color(fighter.module_accessor, &Vector4f { x: 0.55, y: 0.1, z: 0.95, w: 1.0 }, &Vector4f { x: 0.3, y: 0.0, z: 0.6, w: 1.0 }, 0.85, 0.85, 5, true);
@@ -624,7 +613,8 @@ NAIR_CHARGE[entry_id] = 0;
 }
 // --- AKTIVER LUFT-GRIFF ---
 if AIR_GRAB_ACTIVE[entry_id] {
-AIR_GRAB_TIMER[entry_id] -= 1;
+AIR_GRAB_TIMER[entry_id]
+-= 1;
 let sx = ControlModule::get_stick_x(fighter.module_accessor);
 let sy = ControlModule::get_stick_y(fighter.module_accessor);
 KineticModule::clear_speed_all(fighter.module_accessor);
