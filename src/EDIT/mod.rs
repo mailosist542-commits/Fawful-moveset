@@ -170,7 +170,7 @@ unsafe extern "C" fn daisy_fawful_frame(fighter: &mut L2CFighterCommon) {
             let mode = SIDE_B_MODE[entry_id];
             macros::EFFECT(fighter, Hash40::new("sys_appeal_s"), Hash40::new("top"), 0, 20, 0, 0, 0, 0, 1.4, 0, 0, 0, 0, 0, 0, true);
             if mode == 0 {
-                DamageModule::set_no_reaction_mode_status(fighter.module_accessor, DamageNoReactionMode { _address: *DAMAGE_NO_REACTION_MODE_ALWAYS }, -1.0, -1.0, -1);
+               DamageModule::set_no_reaction_mode_status(fighter.module_accessor, DamageNoReactionMode { _address: *DAMAGE_NO_REACTION_MODE_ALWAYS as u8 }, -1.0, -1.0, -1);
                 macros::EFFECT(fighter, Hash40::new("sys_flame"), Hash40::new("top"), 0, 8, 0, 0, 0, 0, 2.2, 0, 0, 0, 0, 0, 0, true);
                 macros::ATTACK(fighter, 3, 0, Hash40::new("top"), 15.0, 45, 98, 0, 48, 12.0, 0.0, 8.0, 0.0, None, None, None, 1.3, 1.0, *ATTACK_SETOFF_KIND_OFF, *ATTACK_LR_CHECK_POS, false, 0, 0.0, 0, false, false, false, false, true, *COLLISION_SITUATION_MASK_GA, *COLLISION_CATEGORY_MASK_ALL, *COLLISION_PART_MASK_ALL, false, Hash40::new("collision_attr_fire"), *ATTACK_SOUND_LEVEL_L, *COLLISION_SOUND_ATTR_FIRE, *ATTACK_REGION_MAGIC);
             } else if mode == 1 {
