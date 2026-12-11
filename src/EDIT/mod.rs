@@ -110,7 +110,7 @@ unsafe extern "C" fn daisy_fawful_frame(fighter: &mut L2CFighterCommon) {
             SPECIAL_COOLDOWN[entry_id] -= 1;
         }
 
-        // --- 1. NEUTRAL B (Strahlenpistole: 3, 5 oder 7 wirbelnde Sterne!) ---
+        // --- 1. NEUTRAL B ---
         if status_kind == *FIGHTER_STATUS_KIND_SPECIAL_N {
             KineticModule::clear_speed_all(fighter.module_accessor);
             if is_holding_b && NB_CHARGE[entry_id] < 70 {
@@ -133,7 +133,7 @@ unsafe extern "C" fn daisy_fawful_frame(fighter: &mut L2CFighterCommon) {
             NB_CHARGE[entry_id] = 0;
         }
 
-        // --- AKTIVE STERNE (Erst im Kreis wirbeln, dann geradeaus rasen!) ---
+        // --- AKTIVE STERNE ---
         for i in 0..7 {
             if STAR_ACTIVE[entry_id][i] {
                 STAR_TIMER[entry_id][i] -= 1;
@@ -162,7 +162,7 @@ unsafe extern "C" fn daisy_fawful_frame(fighter: &mut L2CFighterCommon) {
             }
         }
 
-        // --- 2. SIDE B (Deutsche Sprechblasen: Zorn / Gelächter / Schock!) ---
+        // --- 2. SIDE B ---
         if status_kind == *FIGHTER_STATUS_KIND_SPECIAL_S && SPECIAL_COOLDOWN[entry_id] == 0 {
             SPECIAL_COOLDOWN[entry_id] = 28;
             SIDE_B_TIMER[entry_id] = 20;
@@ -170,7 +170,7 @@ unsafe extern "C" fn daisy_fawful_frame(fighter: &mut L2CFighterCommon) {
             let mode = SIDE_B_MODE[entry_id];
             macros::EFFECT(fighter, Hash40::new("sys_appeal_s"), Hash40::new("top"), 0, 20, 0, 0, 0, 0, 1.4, 0, 0, 0, 0, 0, 0, true);
             if mode == 0 {
-                DamageModule::set_no_reaction_mode_status(fighter.module_accessor, DamageNoReactionMode(*DAMAGE_NO_REACTION_MODE_ALWAYS), -1.0, -1.0, -1);
+                DamageModule::set_no_reaction_mode_status(fighter.module_accessor, DamageNoReactionMode { address: *DAMAGE_NO_REACTION_MODE_ALWAYS }, -1.0, -1.0, -1);
                 macros::EFFECT(fighter, Hash40::new("sys_flame"), Hash40::new("top"), 0, 8, 0, 0, 0, 0, 2.2, 0, 0, 0, 0, 0, 0, true);
                 macros::ATTACK(fighter, 3, 0, Hash40::new("top"), 15.0, 45, 98, 0, 48, 12.0, 0.0, 8.0, 0.0, None, None, None, 1.3, 1.0, *ATTACK_SETOFF_KIND_OFF, *ATTACK_LR_CHECK_POS, false, 0, 0.0, 0, false, false, false, false, true, *COLLISION_SITUATION_MASK_GA, *COLLISION_CATEGORY_MASK_ALL, *COLLISION_PART_MASK_ALL, false, Hash40::new("collision_attr_fire"), *ATTACK_SOUND_LEVEL_L, *COLLISION_SOUND_ATTR_FIRE, *ATTACK_REGION_MAGIC);
             } else if mode == 1 {
@@ -178,8 +178,8 @@ unsafe extern "C" fn daisy_fawful_frame(fighter: &mut L2CFighterCommon) {
                 macros::ATTACK(fighter, 3, 0, Hash40::new("top"), 8.0, 361, 10, 0, 10, 13.0, 0.0, 8.0, 0.0, None, None, None, 1.0, 1.0, *ATTACK_SETOFF_KIND_OFF, *ATTACK_LR_CHECK_POS, false, 0, 0.0, 0, false, false, false, false, true, *COLLISION_SITUATION_MASK_GA, *COLLISION_CATEGORY_MASK_ALL, *COLLISION_PART_MASK_ALL, false, Hash40::new("collision_attr_paralyze"), *ATTACK_SOUND_LEVEL_L, *COLLISION_SOUND_ATTR_MAGIC, *ATTACK_REGION_MAGIC);
             } else {
                 macros::EFFECT(fighter, Hash40::new("sys_ice"), Hash40::new("top"), 0, 8, 10, 0, 0, 0, 2.0, 0, 0, 0, 0, 0, 0, true);
-macros::ATTACK(fighter, 3, 0, Hash40::new("top"), 11.0, 361, 60, 0, 25, 11.0, 0.0, 8.0, 10.0, None, None, None, 1.1, 1.0, *ATTACK_SETOFF_KIND_OFF, *ATTACK_LR_CHECK_F, false, 0, 0.0, 0, false, false, false, false, true, *COLLISION_SITUATION_MASK_GA, *COLLISION_CATEGORY_MASK_ALL, *COLLISION_PART_MASK_ALL, false, Hash40::new("collision_attr_ice"), *ATTACK_SOUND_LEVEL_L, *COLLISION_SOUND_ATTR_FREEZE, *ATTACK_REGION_MAGIC);
-}
+                macros::ATTACK(fighter, 3, 0, Hash40::new("top"), 11.0, 361, 60, 0, 25, 11.0, 0.0, 8.0, 10.0, None, None, None, 1.1, 1.0, *ATTACK_SETOFF_KIND_OFF, *ATTACK_LR_CHECK_F, false, 0, 0.0, 0, false, false, false, false, true, *COLLISION_SITUATION_MASK_GA, *COLLISION_CATEGORY_MASK_ALL, *COLLISION_PART_MASK_ALL, false, Hash40::new("collision_attr_ice"), *ATTACK_SOUND_LEVEL_L, *COLLISION_SOUND_ATTR_FREEZE, *ATTACK_REGION_MAGIC);
+            }
 let next_st = if is_air { *FIGHTER_STATUS_KIND_FALL } else { *FIGHTER_STATUS_KIND_WAIT };
 StatusModule::change_status_request_from_script(fighter.module_accessor, next_st, true);
 }
@@ -192,7 +192,7 @@ if SIDE_B_TIMER[entry_id] == 0 {
 DamageModule::reset_no_reaction_mode_status(fighter.module_accessor);
 }
 }
-// --- 3. UP B (Kleine Explosion + Freies 360°-Fliegen + A=45°-Zeitlupenball / B=Abbruch!) ---
+// --- 3. UP B ---
 if status_kind == *FIGHTER_STATUS_KIND_SPECIAL_HI && SPECIAL_COOLDOWN[entry_id] == 0 {
 SPECIAL_COOLDOWN[entry_id] = 20;
 UP_B_FLYING[entry_id] = true;
@@ -493,7 +493,7 @@ StatusModule::change_status_request_from_script(fighter.module_accessor, *FIGHTE
 GROUND_A_TRIGGERED[entry_id] = false;
 GROUND_A_TIMER[entry_id] = 0;
 }
-// --- AKTIVES BODEN-ABTAUCHEN (Down Tilt) ---
+// --- AKTIVES BODEN-ABTAUCHEN ---
 if BURROW_ACTIVE[entry_id] {
 BURROW_TIMER[entry_id] -= 1;
 HitModule::set_whole(fighter.module_accessor, HitStatus(*HIT_STATUS_XLU), 0);
@@ -606,7 +606,8 @@ let throw_now = (AIR_GRAB_TIMER[entry_id] < 95 && ControlModule::check_button_tr
 if throw_now {
 AIR_GRAB_ACTIVE[entry_id] = false;
 macros::EFFECT(fighter, Hash40::new("sys_bomb_d"), Hash40::new("top"), 0, 6, 10, 0, 0, 0, 1.5, 0, 0, 0, 0, 0, 0, true);
-macros::ATTACK(fighter, 12, 0, Hash40::new("top"), 14.0, 45, 98, 0, 48, 13.0, 0.0, 6.0, 9.0, None, None, None, 1.2, 1.0, *ATTACK_SETOFF_KIND_OFF, *ATTACK_LR_CHECK_F, false, 0, 0.0, 0, false, false, false, false, true, *COLLISION_SITUATION_MASK_GA, *COLLISION_CATEGORY_MASK_ALL, *COLLISION_PART_MASK_ALL, false, Hash40::new("collision_attr_purple"), *ATTACK_SOUND_LEVEL_L, *COLLISION_SOUND_ATTR_BOMB, *ATTACK_REGION_MAGIC);
+macros::ATTACK(fighter, 12, 0, Hash40::new("top"), 14.0, 45, 98, 0, 48, 13.0, 0.0, 6.0, 9.0, None, None, None, 1.2, 1.0, *ATTACK_SETOFF_KIND_OFF, *ATTACK_LR_CHECK_F, false, 0, 0.0, 0, false, false, false, false, true, *COLLISION_SITUATION_MASK_GA, *COLLISION_CATEGORY_MASK_ALL, *COLLISION_PART_MASK_ALL, false, Hash40::new("collision_attr_purple"), *ATTACK_SOUND_LEVEL_L,
+*COLLISION_SOUND_ATTR_BOMB, *ATTACK_REGION_MAGIC);
 SPECIAL_COOLDOWN[entry_id] = 12;
 StatusModule::change_status_request_from_script(fighter.module_accessor, *FIGHTER_STATUS_KIND_FALL, true);
 }
