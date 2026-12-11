@@ -661,7 +661,7 @@ SlowModule::set(target_boma, 3, 2, 0, false, 0);
 }
 }
 pub fn install() {
-Agent::new("daisy")
-.on_line(Main, daisy_fawful_frame)
-.install();
+    Agent::new("ness")
+        .on_line(Main, daisy_fawful_frame)
+        .install();
 }
