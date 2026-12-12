@@ -601,8 +601,7 @@ break;
 }
 }
 if AERIAL_TIMER[entry_id] >= 16 && !is_holding_a && !AIR_GRAB_ACTIVE[entry_id] {
-AttackModule::clear(fighter.module
-_accessor, 7, false);
+AttackModule::clear(fighter.module_accessor, 7, false);
 CURRENT_AERIAL[entry_id] = 0;
 AERIAL_TIMER[entry_id] = 0;
 StatusModule::change_status_request_from_script(fighter.module_accessor, *FIGHTER_STATUS_KIND_FALL, true);
