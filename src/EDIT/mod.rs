@@ -601,8 +601,7 @@ macros::ATTACK(fighter, 7, 0, Hash40::new("top"), 3.0, 361, 0, 0, 0, 8.5, 0.0, 8
 }
 }
 if (CURRENT_AERIAL[entry_id] == 3 || CURRENT_AERIAL[entry_id] == 4) && AERIAL_TIMER[entry_id] >= 6 && AERIAL_TIMER[entry_id] <= 14 {
-if AttackModule::is_infliction_status(fighter.module_accessor, *COLLISION_KIND
-_MASK_HIT) && !AIR_GRAB_ACTIVE[entry_id] {
+ if AttackModule::is_infliction_status(fighter.module_accessor, *COLLISION_KIND_MASK_HIT) && !AIR_GRAB_ACTIVE[entry_id] {
 let my_id = (*fighter.module_accessor).battle_object_id;
 for obj_id in 0..8 {
 let t_boma = sv_battle_object::module_accessor(obj_id);
